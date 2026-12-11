@@ -1,0 +1,177 @@
+<div class="page-wrapper">
+  <section class="window-hero">
+    <div class="window-backdrop"></div>
+
+    <header class="top-bar">
+      <div class="header-bubble">
+        <nav class="center-nav">
+          <a routerLink="/" class="active">Domov</a>
+          <a routerLink="/attractions">Atrakcie</a>
+          <a routerLink="/planner">Itinerár po dňoch</a>
+          <a routerLink="/saved">Uložené cesty</a>
+        </nav>
+
+        <button type="button" class="top-cta" (click)="generateItinerary()">
+          Naplánovať
+        </button>
+      </div>
+    </header>
+
+    <div class="center-stage">
+      <h1 class="main-heading">PocketTrip</h1>
+
+      <form class="search-pill-bar" #tripForm="ngForm" (ngSubmit)="generateItinerary()">
+        <div class="pill-field">
+          <label for="destSelect">Destinácia</label>
+          <select
+            id="destSelect"
+            name="destination"
+            [ngModel]="selectedDestinationId()"
+            (ngModelChange)="onDestinationChange($event)"
+            required
+          >
+            @for (dest of destinations(); track dest.id) {
+              <option [value]="dest.id">{{ dest.name }} ({{ dest.country }})</option>
+            }
+          </select>
+        </div>
+
+        <span class="pill-sep"></span>
+
+        <div class="pill-field days-field">
+          <label for="daysInput">Počet dní (1 – 21)</label>
+          <input
+            id="daysInput"
+            name="days"
+            type="number"
+            min="1"
+            max="21"
+            required
+            #daysCtrl="ngModel"
+            [ngModel]="tripDays()"
+            (ngModelChange)="tripDays.set($event)"
+          />
+          @if (daysCtrl.invalid && daysCtrl.touched) {
+            <small class="field-error">1 – 21 dní</small>
+          }
+        </div>
+
+        <button
+          type="submit"
+          class="pill-action-btn"
+          [disabled]="tripForm.invalid"
+        >
+          Vytvoriť plán ({{ tripDays() }}d)
+        </button>
+      </form>
+    </div>
+
+    <div class="bottom-spacer"></div>
+  </section>
+
+
+  <section class="cream-about-band">
+    <div class="about-grid">
+      <div class="about-left">
+        <div class="symbol-row">
+          <mat-icon>explore</mat-icon>
+          <mat-icon>landscape</mat-icon>
+          <mat-icon>map</mat-icon>
+          <mat-icon>photo_camera</mat-icon>
+        </div>
+
+        <h2 class="about-heading">About Us</h2>
+
+        <p class="about-lead">
+          PocketTrip — tvoj sprievodca na mieru<br />
+          pre každú cestu od roku 2026
+        </p>
+
+        <p class="about-text">
+          PocketTrip je tvoj osobný sprievodca, ktorý ti pomôže naplánovať cestu do
+          vybranej destinácie. Vyber si mesto alebo krajinu, nastav počet dní a
+          nechaj si vytvoriť itinerár s odporúčanými atrakciami, ktoré môžeš
+          pridať do svojho plánu. Objavuj nové miesta, ušetri čas a uži si
+          cestovanie bez stresu.
+        </p>
+
+        <div class="about-actions">
+          <a routerLink="/attractions" class="cream-btn">Všetky atrakcie</a>
+          <button type="button" class="cream-btn dark-btn" (click)="generateItinerary()">
+            Otvoriť itinerár
+          </button>
+        </div>
+      </div>
+
+      <div class="about-right">
+        <div class="swirl-decor" aria-hidden="true"></div>
+        <div class="about-photo-card">
+          <img
+            [src]="featuredAttractions()[0]?.imageUrl || './main_foto.jpg'"
+            [alt]="activeDestination().name"
+          />
+          <span class="photo-tag">{{ activeDestination().name }} • {{ activeDestination().country }}</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="phones-showcase-band">
+    <div class="phones-grid">
+      @for (item of featuredAttractions().slice(0, 3); track item.id; let idx = $index) {
+        <article
+          class="phone-frame"
+          [class.selected-phone]="isSelected(item.id)"
+        >
+          <img [src]="item.imageUrl" [alt]="item.name" class="phone-bg" />
+          <div class="phone-scrim">
+            <div class="phone-top">
+              <span class="phone-pill">0{{ idx + 1 }} • {{ item.category }}</span>
+              <span class="phone-pill">★ {{ item.rating }}</span>
+            </div>
+
+            <div class="phone-middle">
+              <h3>{{ item.name }}</h3>
+              <p>{{ item.shortDescription }}</p>
+            </div>
+
+            <div class="phone-bottom">
+              <div class="phone-meta">
+                <span>⏱ {{ item.durationHours }} hod.</span>
+                <span>{{ item.priceEur === 0 ? 'Zadarmo' : (item.priceEur + ' €') }}</span>
+              </div>
+              <div class="phone-btns">
+                <a [routerLink]="['/attractions', item.id]" class="phone-link">Detail</a>
+                <button
+                  type="button"
+                  class="phone-toggle"
+                  [class.added]="isSelected(item.id)"
+                  (click)="toggleAttraction(item.id)"
+                >
+                  {{ isSelected(item.id) ? '✓ V pláne' : '+ Pridať' }}
+                </button>
+              </div>
+            </div>
+          </div>
+        </article>
+      }
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <span>PocketTrip</span>
+      </div>
+
+      <nav class="footer-links">
+        <a routerLink="/">Domov</a>
+        <a routerLink="/attractions">Atrakcie</a>
+        <a routerLink="/planner">Itinerár po dňoch</a>
+        <a routerLink="/saved">Uložené cesty</a>
+      </nav>
+
+      <p class="footer-copy">© 2026 PocketTrip</p>
+    </div>
+  </footer>
+</div>
