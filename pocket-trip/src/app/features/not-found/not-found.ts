@@ -1,9 +1,12 @@
 import { Component } from '@angular/core';
+import { RouterLink } from '@angular/router';
+import { MatIconModule } from '@angular/material/icon';
 
 @Component({
-  imports: [],
   selector: 'app-not-found',
-  styleUrl: './not-found.css',
+  standalone: true,
+  imports: [RouterLink, MatIconModule],
   templateUrl: './not-found.html',
+  styleUrl: './not-found.css',
 })
 export class NotFound {}
