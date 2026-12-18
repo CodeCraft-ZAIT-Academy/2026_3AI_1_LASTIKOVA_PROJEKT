@@ -1,59 +1,22 @@
 # PocketTrip
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.1.8.
+Webová aplikácia na plánovanie cestovných itinerárov postavená na **Angular 18+** so správou stavu cez **Signals**, perzistenciou v `localStorage` a prvkami **Angular Material**.
 
-## Development server
+## Funkcie aplikácie
 
-To start a local development server, run:
+- **Katalóg atrakcií (`attractions`):** Filtrovanie a prehľad miest podľa destinácie, kategórie, ceny a trvania s vlastnou pipe na formátovanie času.
+- **Denný itinerár (`planner`):** Automatické rozloženie vybraných atrakcií do jednotlivých dní podľa zvoleného počtu dní (1 – 21) a synchronizácia cez query parametre.
+- **Uložené cesty (`saved-trips`):** Vytváranie nových ciest s validáciou formulára, mazanie záznamov a opätovné otvorenie cesty v plánovači.
+
+## Použité technológie a knižnice
+
+- **Angular 18+** (standalone komponenty, Signals, `computed`, `effect`, Router)
+- **Angular Material** (`MatIconModule`, `MatButtonModule`, `MatFormFieldModule`, `MatInputModule`, `MatSelectModule`)
+- **uuid** — generovanie unikátnych identifikátorov pre uložené cesty
+- **`localStorage`** — ukladanie vybranej destinácie, počtu dní, zvolených atrakcií a uložených ciest
+
+## Spustenie projektu
 
 ```bash
+npm install
 ng serve
-```
-
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
-
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
-
-```bash
-ng generate component component-name
-```
-
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
-
-```bash
-ng generate --help
-```
-
-## Building
-
-To build the project run:
-
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
