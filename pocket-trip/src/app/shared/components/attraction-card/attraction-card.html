@@ -1,1 +1,39 @@
-<p>attraction-card works!</p>
+<article class="attraction-card" [class.is-selected]="selected()">
+  <img
+    [src]="attraction().imageUrl"
+    [alt]="attraction().name"
+    (error)="onImageError($event)"
+  />
+
+  <div class="card-body">
+    <div class="meta-row">
+     <span
+        class="badge"
+        [style.borderColor]="attraction().mustSee ? '#4f46e5' : '#cbd5e1'"
+      >
+        {{ attraction().category | titlecase }}
+      </span>
+      @if (showDestination()) {
+        <span class="dest">{{ attraction().destinationId }}</span>
+      }
+    </div>
+
+    <h3>{{ attraction().name }}</h3>
+    <p>{{ attraction().shortDescription }}</p>
+
+    <div class="stats">
+      <span>{{ attraction().durationHours | number:'1.0-2' }} h</span>
+      <span>{{ attraction().priceEur | currency: 'EUR':'symbol':'1.0-2' }}</span>
+      <span>★ {{ attraction().rating | number: '1.1-1' }}</span>
+    </div>
+
+    <div class="actions">
+      <button mat-stroked-button type="button" (click)="onToggle()">
+        <mat-icon>{{ selected() ? 'check_circle' : 'add_circle_outline' }}</mat-icon>
+        {{ selected() ? 'V pláne' : 'Pridať do plánu' }}
+      </button>
+
+      <a mat-button [routerLink]="['/attractions', attraction().id]">Detail</a>
+    </div>
+  </div>
+</article>
