@@ -49,7 +49,7 @@
             required
             #daysCtrl="ngModel"
             [ngModel]="tripDays()"
-            (ngModelChange)="tripDays.set($event)"
+            (ngModelChange)="onDaysChange($event)"
           />
           @if (daysCtrl.invalid && daysCtrl.touched) {
             <small class="field-error">1 – 21 dní</small>
