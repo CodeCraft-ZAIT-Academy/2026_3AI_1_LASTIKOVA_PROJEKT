@@ -1,1 +1,112 @@
-<p>attraction-detail works!</p>
+<div class="page-wrapper">
+  <header class="top-bar">
+    <div class="header-bubble">
+      <nav class="center-nav">
+        <a routerLink="/">Domov</a>
+        <a routerLink="/attractions" class="active">Atrakcie</a>
+        <a routerLink="/planner">Itinerár po dňoch</a>
+        <a routerLink="/saved">Uložené cesty</a>
+      </nav>
+
+      <a routerLink="/planner" class="top-cta">
+        Plán ({{ selectedIds().length }})
+      </a>
+    </div>
+  </header>
+
+  <main class="detail-main">
+    <div class="back-row">
+      <a routerLink="/attractions" class="back-link">
+        <mat-icon>arrow_back</mat-icon>
+        <span>Späť na atrakcie</span>
+      </a>
+    </div>
+
+    @if (attraction(); as item) {
+      <article class="detail-card">
+        <div class="detail-media">
+          <img
+            [src]="item.imageUrl"
+            [alt]="item.name"
+            (error)="onImageError($event)"
+          />
+          <div class="media-badges">
+            <span class="pill">{{ destination().name }}, {{ destination().country }}</span>
+            <span class="pill">★ {{ item.rating }}</span>
+          </div>
+        </div>
+
+        <div class="detail-content">
+          <div class="eyebrow-row">
+            <span class="category-tag">{{ item.category }}</span>
+            @if (item.mustSee) {
+              <span class="must-see-tag">Odporúčané</span>
+            }
+          </div>
+
+          <h1>{{ item.name }}</h1>
+          <p class="description">{{ item.shortDescription }}</p>
+
+          <div class="info-grid">
+            <div class="info-box">
+              <mat-icon>schedule</mat-icon>
+              <div>
+                <small>Odporúčaný čas</small>
+                <strong>{{ item.durationHours }} hod.</strong>
+              </div>
+            </div>
+
+            <div class="info-box">
+              <mat-icon>payments</mat-icon>
+              <div>
+                <small>Orientačné vstupné</small>
+                <strong>{{ item.priceEur === 0 ? 'Zadarmo' : (item.priceEur + ' €') }}</strong>
+              </div>
+            </div>
+
+            <div class="info-box">
+              <mat-icon>place</mat-icon>
+              <div>
+                <small>Destinácia</small>
+                <strong>{{ destination().name }}</strong>
+              </div>
+            </div>
+          </div>
+
+          <p class="destination-note">{{ destination().tagline }}</p>
+
+          <div class="detail-actions">
+            <button
+              type="button"
+              class="primary-btn"
+              [class.added]="isSelected()"
+              (click)="toggleSelected()"
+            >
+              <mat-icon>{{ isSelected() ? 'check' : 'add' }}</mat-icon>
+              <span>{{ isSelected() ? 'Pridané v pláne' : 'Pridať do plánu' }}</span>
+            </button>
+
+            <a routerLink="/planner" class="secondary-btn">Prejsť na itinerár</a>
+          </div>
+        </div>
+      </article>
+    }
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <span>PocketTrip</span>
+      </div>
+
+      <nav class="footer-links">
+        <a routerLink="/">Domov</a>
+        <a routerLink="/attractions">Atrakcie</a>
+        <a routerLink="/planner">Itinerár po dňoch</a>
+        <a routerLink="/saved">Uložené cesty</a>
+      </nav>
+
+      <p class="footer-copy">© 2026 PocketTrip</p>
+    </div>
+  </footer>
+</div>
