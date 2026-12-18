@@ -1,1 +1,74 @@
-<p>saved-trips works!</p>
+<section class="create-section">
+  <form
+    class="create-card"
+    #tripForm="ngForm"
+    (ngSubmit)="tripForm.valid && addSavedTrip()"
+  >
+    <mat-form-field appearance="outline" class="field">
+      <mat-label>Názov cesty</mat-label>
+      <input
+        matInput
+        id="tripTitle"
+        name="tripTitle"
+        type="text"
+        required
+        minlength="3"
+        placeholder="Napr. Predĺžený víkend v Paríži"
+        [ngModel]="newTripTitle()"
+        (ngModelChange)="newTripTitle.set($event)"
+        #titleCtrl="ngModel"
+      />
+      @if (titleCtrl.invalid && (titleCtrl.dirty || titleCtrl.touched)) {
+        <mat-error>Zadaj názov cesty (aspoň 3 znaky).</mat-error>
+      }
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="field">
+      <mat-label>Destinácia</mat-label>
+      <mat-select
+        id="tripDest"
+        name="tripDest"
+        required
+        [ngModel]="newTripDestinationId()"
+        (ngModelChange)="newTripDestinationId.set($event)"
+        #destCtrl="ngModel"
+      >
+        @for (dest of destinations(); track dest.id) {
+          <mat-option [value]="dest.id">{{ dest.name }} ({{ dest.country }})</mat-option>
+        }
+      </mat-select>
+      @if (destCtrl.invalid && (destCtrl.dirty || destCtrl.touched)) {
+        <mat-error>Vyber destináciu.</mat-error>
+      }
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="field days-field">
+      <mat-label>Počet dní</mat-label>
+      <input
+        matInput
+        id="tripDays"
+        name="tripDays"
+        type="number"
+        required
+        min="1"
+        max="21"
+        [ngModel]="newTripDays()"
+        (ngModelChange)="newTripDays.set($event)"
+        #daysCtrl="ngModel"
+      />
+      @if (daysCtrl.invalid && (daysCtrl.dirty || daysCtrl.touched)) {
+        <mat-error>Počet dní musí byť medzi 1 a 21.</mat-error>
+      }
+    </mat-form-field>
+
+    <button
+      mat-flat-button
+      type="submit"
+      class="create-btn"
+      [disabled]="tripForm.invalid"
+    >
+      <mat-icon>add</mat-icon>
+      <span>Uložiť cestu</span>
+    </button>
+  </form>
+</section>
