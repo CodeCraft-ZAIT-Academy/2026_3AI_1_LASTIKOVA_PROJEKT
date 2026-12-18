@@ -1,1 +1,172 @@
-<p>planner works!</p>
+<div class="page-wrapper">
+  <header class="top-bar">
+    <div class="header-bubble">
+      <nav class="center-nav">
+        <a routerLink="/">Domov</a>
+        <a routerLink="/attractions">Atrakcie</a>
+        <a routerLink="/planner" class="active">Itinerár po dňoch</a>
+        <a routerLink="/saved">Uložené cesty</a>
+      </nav>
+
+      <button type="button" class="top-cta" (click)="saveCurrentPlan()">
+        Uložiť plán
+      </button>
+    </div>
+  </header>
+
+  <section class="hero-strip">
+    <span class="badge">Denný rozpis výletu</span>
+    <h1>Itinerár po dňoch</h1>
+    <p>
+      Nastav si destináciu a počet dní — miesta v pláne sa automaticky rozložia na jednotlivé dni.
+    </p>
+  </section>
+
+  <section class="controls-section">
+    <div class="controls-card">
+      <div class="control-field">
+        <label for="plannerDest">Destinácia</label>
+        <select
+          id="plannerDest"
+          [ngModel]="selectedDestinationId()"
+          (ngModelChange)="onDestinationChange($event)"
+        >
+          @for (dest of destinations(); track dest.id) {
+            <option [value]="dest.id">{{ dest.name }} ({{ dest.country }})</option>
+          }
+        </select>
+      </div>
+
+      <div class="control-field days-control">
+        <label for="plannerDays">Počet dní (1 – 21)</label>
+        <input
+          id="plannerDays"
+          type="number"
+          min="1"
+          max="21"
+          [ngModel]="tripDays()"
+          (ngModelChange)="onDaysChange($event)"
+        />
+      </div>
+
+      <div class="summary-pills">
+        <span class="stat-badge">{{ plannedAttractions().length }} miest</span>
+        <span class="stat-badge">{{ totalHours() }} hod.</span>
+        <span class="stat-badge">{{ totalCost() }} €</span>
+      </div>
+    </div>
+
+    @if (savedNotice()) {
+      <div class="notice-banner">
+        <mat-icon>check_circle</mat-icon>
+        <span>{{ savedNotice() }}</span>
+      </div>
+    }
+  </section>
+
+  <section class="days-section">
+    <div class="days-grid">
+      @for (day of dayPlans(); track day.dayNumber) {
+        <article
+          class="day-card"
+          [style.borderColor]="day.items.length > 0 ? '#4f46e5' : '#e2e8f0'"
+        >
+          <div class="day-header">
+            <div>
+              <span class="day-label">Deň {{ day.dayNumber }}</span>
+              <h3>{{ activeDestination().name }}</h3>
+            </div>
+            <div class="day-totals">
+              <span>⏱ {{ day.totalHours }} hod.</span>
+              <span>{{ day.totalCost }} €</span>
+            </div>
+          </div>
+
+          @if (day.items.length > 0) {
+            <ul class="day-list">
+              @for (place of day.items; track place.id) {
+                <li class="day-item">
+                  <img
+                    [src]="place.imageUrl"
+                    [alt]="place.name"
+                    (error)="onImageError($event)"
+                  />
+                  <div class="day-item-info">
+                    <strong>{{ place.name }}</strong>
+                    <small>
+                      @switch (place.category) {
+                        @case ('pamiatky') { Pamiatka }
+                        @case ('múzeá') { Múzeum }
+                        @case ('príroda') { Príroda }
+                        @default { {{ place.category }} }
+                      }
+                      • {{ place.durationHours }} hod.
+                    </small>
+                  </div>
+                  <button
+                    type="button"
+                    class="remove-btn"
+                    (click)="toggleAttraction(place.id)"
+                    title="Odobrať z plánu"
+                  >
+                    <mat-icon>close</mat-icon>
+                  </button>
+                </li>
+              }
+            </ul>
+          } @else {
+            <p class="empty-day">Zatiaľ bez priradených miest — pridaj atrakciu zo zoznamu nižšie.</p>
+          }
+        </article>
+      }
+    </div>
+  </section>
+
+  <section class="picker-section">
+    <div class="picker-header">
+      <h2>Dostupné miesta v destinácii {{ activeDestination().name }}</h2>
+      <a routerLink="/attractions" class="outline-link">Všetky atrakcie</a>
+    </div>
+
+    <div class="picker-grid">
+      @for (item of destinationAttractions(); track item.id) {
+        <div class="picker-card" [class.active-place]="isSelected(item.id)">
+          <img
+            [src]="item.imageUrl"
+            [alt]="item.name"
+            (error)="onImageError($event)"
+          />
+          <div class="picker-body">
+            <h4>{{ item.name }}</h4>
+            <small>{{ item.durationHours }} hod. • {{ item.priceEur === 0 ? 'Zadarmo' : (item.priceEur + ' €') }}</small>
+          </div>
+          <button
+            type="button"
+            class="pick-btn"
+            [class.added]="isSelected(item.id)"
+            (click)="toggleAttraction(item.id)"
+          >
+            {{ isSelected(item.id) ? '✓ V pláne' : '+ Pridať' }}
+          </button>
+        </div>
+      }
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <span>PocketTrip</span>
+      </div>
+
+      <nav class="footer-links">
+        <a routerLink="/">Domov</a>
+        <a routerLink="/attractions">Atrakcie</a>
+        <a routerLink="/planner">Itinerár po dňoch</a>
+        <a routerLink="/saved">Uložené cesty</a>
+      </nav>
+
+      <p class="footer-copy">© 2026 PocketTrip</p>
+    </div>
+  </footer>
+</div>
