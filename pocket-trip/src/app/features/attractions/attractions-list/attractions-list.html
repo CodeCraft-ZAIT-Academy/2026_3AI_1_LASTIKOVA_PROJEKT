@@ -1,1 +1,145 @@
-<p>attractions-list works!</p>
+<div class="page-wrapper">
+  <header class="top-bar">
+    <div class="header-bubble">
+      <nav class="center-nav">
+        <a routerLink="/">Domov</a>
+        <a routerLink="/attractions" class="active">Atrakcie</a>
+        <a routerLink="/planner">Itinerár po dňoch</a>
+        <a routerLink="/saved">Uložené cesty</a>
+      </nav>
+
+      <a routerLink="/planner" class="top-cta">
+        Plán ({{ selectedIds().length }})
+      </a>
+    </div>
+  </header>
+
+  <section class="intro-band">
+    <span class="badge">Objavuj svet po vlastnom</span>
+    <h1>Všetky atrakcie</h1>
+    <p>
+      Vyfiltruj si miesta podľa destinácie alebo kategórie a vyskladaj si výlet presne podľa svojej chuti.
+    </p>
+  </section>
+
+  <section class="filter-section">
+    <div class="filter-bar">
+      <div class="search-box">
+        <mat-icon>search</mat-icon>
+        <input
+          type="text"
+          placeholder="Hľadať atrakciu..."
+          [ngModel]="searchQuery()"
+          (ngModelChange)="searchQuery.set($event)"
+        />
+      </div>
+
+      <select
+        class="filter-select"
+        [ngModel]="selectedDestinationId()"
+        (ngModelChange)="onDestinationChange($event)"
+      >
+        <option value="all">Všetky destinácie</option>
+        @for (dest of destinations(); track dest.id) {
+          <option [value]="dest.id">{{ dest.name }} ({{ dest.country }})</option>
+        }
+      </select>
+
+      <select
+        class="filter-select"
+        [ngModel]="selectedCategory()"
+        (ngModelChange)="selectedCategory.set($event)"
+      >
+        <option value="all">Všetky kategórie</option>
+        @for (cat of categories; track cat) {
+          <option [value]="cat">{{ cat | titlecase }}</option>
+        }
+      </select>
+
+      <button type="button" class="reset-btn" (click)="resetFilters()">
+        Zrušiť filtre
+      </button>
+    </div>
+
+    <div class="selection-bar">
+      <span>Zobrazené: <strong>{{ filteredAttractions().length }}</strong> miest</span>
+      <span>
+        V pláne: <strong>{{ selectedIds().length }}</strong> •
+        {{ totalSelectedHours() | durationFormat }} •
+        {{ totalSelectedCost() | currency: 'EUR':'symbol':'1.0-2' }}
+      </span>
+    </div>
+  </section>
+
+  <section class="catalog-section">
+    <div class="cards-grid">
+      @for (item of filteredAttractions(); track item.id) {
+        <article
+          class="attraction-card"
+          [class.selected-card]="isSelected(item.id)"
+          [style.borderColor]="isSelected(item.id) ? '#4f46e5' : 'transparent'"
+        >
+          <div class="card-image-wrap">
+            <img
+              [src]="item.imageUrl"
+              [alt]="item.name"
+              (error)="onImageError($event)"
+            />
+            <div class="image-chips">
+              <span class="chip">{{ getDestinationName(item.destinationId) }}</span>
+              <span class="chip">★ {{ item.rating | number: '1.1-1' }}</span>
+            </div>
+          </div>
+
+          <div class="card-body">
+            <span class="category-label">{{ item.category | titlecase }}</span>
+            <h3>{{ item.name }}</h3>
+            <p>{{ item.shortDescription }}</p>
+
+            <div class="card-meta">
+              <span>⏱ {{ item.durationHours | durationFormat }}</span>
+              <span>
+                {{ item.priceEur === 0 ? 'Zadarmo' : (item.priceEur | currency: 'EUR':'symbol':'1.0-2') }}
+              </span>
+            </div>
+
+            <div class="card-actions">
+              <a [routerLink]="['/attractions', item.id]" class="detail-btn">Detail</a>
+              <button
+                type="button"
+                class="toggle-btn"
+                [class.added]="isSelected(item.id)"
+                (click)="toggleAttraction(item.id)"
+              >
+                {{ isSelected(item.id) ? '✓ V pláne' : '+ Pridať' }}
+              </button>
+            </div>
+          </div>
+        </article>
+      } @empty {
+        <div class="empty-state">
+          <mat-icon>travel_explore</mat-icon>
+          <p>Pre zvolené filtre sa nenašli žiadne atrakcie.</p>
+          <button type="button" class="reset-btn" (click)="resetFilters()">Zobraziť všetko</button>
+        </div>
+      }
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <span>PocketTrip</span>
+      </div>
+
+      <nav class="footer-links">
+        <a routerLink="/">Domov</a>
+        <a routerLink="/attractions">Atrakcie</a>
+        <a routerLink="/planner">Itinerár po dňoch</a>
+        <a routerLink="/saved">Uložené cesty</a>
+      </nav>
+
+      <p class="footer-copy">© 2026 PocketTrip</p>
+    </div>
+  </footer>
+</div>
